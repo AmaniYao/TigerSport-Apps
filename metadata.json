@@ -1,0 +1,6 @@
+{
+  "name": "Tiger Sports",
+  "description": "Tiger Sports booking, memberships, packages, 24/7 Padel and Multipurpose courts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

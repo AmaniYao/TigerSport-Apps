@@ -1,0 +1,17 @@
+{
+  "name": "tiger-sport-padel-system",
+  "version": "1.0.0",
+  "description": "Tiger Sports Padel Booking System — Production Backend & Mobile Apps",
+  "main": "app/backend/src/server.js",
+  "scripts": {
+    "start": "node app/backend/src/server.js",
+    "test": "node app/backend/test/backend.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.4.0"
+  }
+}

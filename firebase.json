@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-android-tigerspo-cf8ebd55-03d9-4cf9-80bc-bc478921cc03",
+      "rules": "firestore.rules"
+    }
+  ]
+}

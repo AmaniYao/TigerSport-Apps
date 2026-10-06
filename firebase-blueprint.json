@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "Court reservation entity shared between Tiger Sports Client and Staff apps",
+      "type": "object",
+      "properties": {
+        "courtId": { "type": "string", "description": "ID of court e.g. court-1" },
+        "courtName": { "type": "string", "description": "Display name of court" },
+        "facilityType": { "type": "string", "enum": ["PADEL", "MULTIPURPOSE"] },
+        "date": { "type": "string", "description": "YYYY-MM-DD" },
+        "startTime": { "type": "string", "description": "HH:mm format e.g. 07:30" },
+        "endTime": { "type": "string", "description": "HH:mm format e.g. 09:00" },
+        "durationHours": { "type": "number", "description": "Duration in hours e.g. 1.0, 1.5, 2.0" },
+        "customerName": { "type": "string", "description": "Client full name" },
+        "customerPhone": { "type": "string", "description": "Client phone number" },
+        "customerEmail": { "type": "string", "description": "Optional email address" },
+        "userId": { "type": "string", "description": "Optional authenticated user UID" },
+        "totalPrice": { "type": "integer", "description": "Total price in MWK" },
+        "paymentMethod": { "type": "string", "enum": ["ONLINE", "VENUE", "PACKAGE"] },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "CANCELLED", "COMPLETED", "EXPIRED"] },
+        "racketsCount": { "type": "integer", "description": "Rackets rented" },
+        "ballsCount": { "type": "integer", "description": "Balls purchased" },
+        "proofImageUrl": { "type": "string", "description": "Payment proof screenshot" },
+        "cancellationFee": { "type": "integer", "description": "Fee charged upon cancellation" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courtId", "date", "startTime", "endTime", "durationHours", "customerName", "customerPhone", "totalPrice", "paymentMethod", "status"]
+    },
+    "Court": {
+      "title": "Court",
+      "description": "Sports court available for bookings",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["COVERED", "OPEN"] },
+        "facilityType": { "type": "string", "enum": ["PADEL", "MULTIPURPOSE"] },
+        "subtitle": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "order": { "type": "integer" }
+      },
+      "required": ["name", "type", "facilityType", "isActive"]
+    },
+    "Package": {
+      "title": "Package",
+      "description": "Prepaid court session package tier",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "sessions": { "type": "number" },
+        "priceMWK": { "type": "integer" },
+        "description": { "type": "string" },
+        "validityDays": { "type": "integer" }
+      },
+      "required": ["name", "sessions", "priceMWK"]
+    },
+    "Membership": {
+      "title": "Membership",
+      "description": "Monthly membership tier with player perks",
+      "type": "object",
+      "properties": {
+        "tier": { "type": "string" },
+        "title": { "type": "string" },
+        "monthlyPriceMWK": { "type": "integer" },
+        "courtDiscountPercent": { "type": "integer" },
+        "freeRackets": { "type": "boolean" },
+        "includedHoursPerMonth": { "type": "number" }
+      },
+      "required": ["tier", "title", "monthlyPriceMWK", "courtDiscountPercent"]
+    },
+    "CustomerPackage": {
+      "title": "CustomerPackage",
+      "description": "Customer purchased package balance",
+      "type": "object",
+      "properties": {
+        "customerPhone": { "type": "string" },
+        "customerName": { "type": "string" },
+        "userId": { "type": "string" },
+        "packageId": { "type": "string" },
+        "packageName": { "type": "string" },
+        "totalSessions": { "type": "number" },
+        "remainingSessions": { "type": "number" },
+        "purchasedAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "DEPLETED", "EXPIRED"] }
+      },
+      "required": ["customerPhone", "packageName", "totalSessions", "remainingSessions", "status"]
+    },
+    "CustomerMembership": {
+      "title": "CustomerMembership",
+      "description": "Customer membership subscription status",
+      "type": "object",
+      "properties": {
+        "customerPhone": { "type": "string" },
+        "customerName": { "type": "string" },
+        "userId": { "type": "string" },
+        "tier": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "EXPIRED", "CANCELLED"] },
+        "validUntil": { "type": "string" },
+        "autoRenew": { "type": "boolean" }
+      },
+      "required": ["customerPhone", "tier", "status"]
+    },
+    "ClubConfig": {
+      "title": "ClubConfig",
+      "description": "Dynamic configuration for hotline, whatsapp, and rates",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string" },
+        "value": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["key", "value"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Court bookings created by clients or staff"
+    },
+    "/courts/{courtId}": {
+      "schema": "Court",
+      "description": "Club courts metadata"
+    },
+    "/packages/{packageId}": {
+      "schema": "Package",
+      "description": "Offered packages"
+    },
+    "/memberships/{membershipId}": {
+      "schema": "Membership",
+      "description": "Offered membership tiers"
+    },
+    "/customer_packages/{customerPackageId}": {
+      "schema": "CustomerPackage",
+      "description": "Purchased package balances"
+    },
+    "/customer_memberships/{customerMembershipId}": {
+      "schema": "CustomerMembership",
+      "description": "Customer memberships"
+    },
+    "/config/{configKey}": {
+      "schema": "ClubConfig",
+      "description": "Global club contact and hotline config"
+    }
+  }
+}
